@@ -517,8 +517,8 @@ export const ClassroomHubPage: React.FC = () => {
             : 'bg-gradient-to-br from-[#EFF6FF] via-white to-[#F0FDF4] border-[#BFDBFE]'
             }`}
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2.5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+            <div className="space-y-0.5">
               <div className="flex flex-wrap items-center">
                 {isDemoMode && (
                   <span
@@ -537,7 +537,7 @@ export const ClassroomHubPage: React.FC = () => {
                 Welcome back, {currentUser?.name || 'Student'}
               </h1>
               <p
-                className={`text-xs sm:text-sm max-w-2xl leading-relaxed ${isDark ? 'text-[#9AA0A6]' : 'text-[#5F6368]'
+                className={`text-xs sm:text-sm max-w-lg leading-relaxed ${isDark ? 'text-[#9AA0A6]' : 'text-[#5F6368]'
                   }`}
               >
                 Attend live vector chalkboard classes under 30 kbps, track your upcoming assignments, check your grades, and replay past lectures offline.
@@ -559,32 +559,77 @@ export const ClassroomHubPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  setStudioCourseRequiredNotice(false);
-                  setShowJoinModal(true);
-                }}
-                className={`btn-google px-5 py-3 rounded-full text-xs font-semibold inline-flex items-center gap-2 cursor-pointer shadow-md transition-transform active:scale-95 ${isDark
-                  ? 'bg-[#69DB7C] text-[#0F1713] hover:bg-[#51CF66]'
-                  : 'bg-[#059669] text-white hover:bg-[#047857]'
-                  }`}
-              >
-                <Hash size={16} weight="bold" />
-                <span>Join Class with Code</span>
-              </button>
+            <div>
 
-              <Link
-                to="/study"
-                className={`btn-google px-4 py-3 rounded-full border text-xs font-medium inline-flex items-center gap-2 ${isDark
-                  ? 'border-[#3C4043] bg-[#0F1713] text-[#E3E3E3] hover:bg-[#28292A]'
-                  : 'border-[#DADCE0] bg-white text-[#202124] hover:bg-[#F8F9FA]'
-                  }`}
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStudioCourseRequiredNotice(false);
+                    setShowJoinModal(true);
+                  }}
+                  className={`btn-google px-5 py-3 rounded-full text-xs font-semibold inline-flex items-center gap-2 cursor-pointer shadow-md transition-transform active:scale-95 ${isDark
+                    ? 'bg-[#69DB7C] text-[#0F1713] hover:bg-[#51CF66]'
+                    : 'bg-[#059669] text-white hover:bg-[#047857]'
+                    }`}
+                >
+                  <Hash size={16} weight="bold" />
+                  <span>Join Class with Code</span>
+                </button>
+
+                <Link
+                  to="/study"
+                  className={`btn-google px-4 py-3 rounded-full border text-xs font-medium inline-flex items-center gap-2 ${isDark
+                    ? 'border-[#3C4043] bg-[#0F1713] text-[#E3E3E3] hover:bg-[#28292A]'
+                    : 'border-[#DADCE0] bg-white text-[#202124] hover:bg-[#F8F9FA]'
+                    }`}
+                >
+                  <BookOpenText size={16} weight="regular" />
+                  <span>Study Hub & Quizzes</span>
+                </Link>
+              </div>
+              {/* Student Fast Inline Course Enrollment Bar */}
+              <form
+                onSubmit={handleQuickJoinSubmit}
+                className="py-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 text-xs"
               >
-                <BookOpenText size={16} weight="regular" />
-                <span>Study Hub & Quizzes</span>
-              </Link>
+                <div className="flex items-center px-1 shrink-0">
+                  <span className="font-medium">Enroll in a class:</span>
+                </div>
+
+                <div className="flex-1 relative">
+                  <input
+                    type="text"
+                    value={quickJoinInput}
+                    onChange={(e) => setQuickJoinInput(e.target.value)}
+                    placeholder={
+                      isDemoMode
+                        ? 'try demo code: CSC 401 or MTH 304...'
+                        : 'Enter a code from your lecturer...'
+                    }
+                    className={`w-full px-3.5 py-2 rounded-xl border text-xs focus:outline-none ${isDark
+                      ? 'bg-[#0F1713] border-[#3C4043] text-[#E3E3E3] focus:border-[#69DB7C]'
+                      : 'bg-white border-[#DADCE0] text-[#202124] focus:border-[#059669]'
+                      }`}
+                  />
+                  {quickJoinError && (
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-[#EA4335]">
+                      {quickJoinError}
+                    </span>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={!quickJoinInput.trim() || isJoining}
+                  className={`btn-google px-4 py-2 rounded-full font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 ${isDark
+                    ? 'bg-[#69DB7C] text-[#0F1713] hover:bg-[#51CF66]'
+                    : 'bg-[#059669] text-white hover:bg-[#047857]'
+                    }`}
+                >
+                  <span>Enroll</span>
+                </button>
+              </form>
             </div>
           </div>
         </div>
@@ -1166,56 +1211,6 @@ export const ClassroomHubPage: React.FC = () => {
               </div>
             )}
 
-            {/* Student Fast Inline Course Enrollment Bar */}
-            <form
-              onSubmit={handleQuickJoinSubmit}
-              className={`p-3.5 rounded-2xl border flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 text-xs ${isDark
-                ? 'bg-[#141E19] border-[#3C4043]'
-                : 'bg-[#F8F9FA] border-[#DADCE0]'
-                }`}
-            >
-              <div className="flex items-center gap-2 px-2 shrink-0">
-                <Hash
-                  size={16}
-                  className={isDark ? 'text-[#8AB4F8]' : 'text-[#1A73E8]'}
-                />
-                <span className="font-medium">Enroll with Course Code:</span>
-              </div>
-
-              <div className="flex-1 relative">
-                <input
-                  type="text"
-                  value={quickJoinInput}
-                  onChange={(e) => setQuickJoinInput(e.target.value)}
-                  placeholder={
-                    isDemoMode
-                      ? 'Enter a course code from your lecturer (try demo code: CSC 401 or MTH 304)...'
-                      : 'Enter the course code shared by your lecturer...'
-                  }
-                  className={`w-full px-3.5 py-2 rounded-xl border text-xs focus:outline-none ${isDark
-                    ? 'bg-[#0F1713] border-[#3C4043] text-[#E3E3E3] focus:border-[#69DB7C]'
-                    : 'bg-white border-[#DADCE0] text-[#202124] focus:border-[#059669]'
-                    }`}
-                />
-                {quickJoinError && (
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-[#EA4335]">
-                    {quickJoinError}
-                  </span>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                disabled={!quickJoinInput.trim() || isJoining}
-                className={`btn-google px-4 py-2 rounded-full font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 ${isDark
-                  ? 'bg-[#69DB7C] text-[#0F1713] hover:bg-[#51CF66]'
-                  : 'bg-[#059669] text-white hover:bg-[#047857]'
-                  }`}
-              >
-                <span>Enroll in Class</span>
-              </button>
-            </form>
-
             {/* Student 2-Column Overview: Upcoming Deadlines + Recent Grades */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Student Panel 1: Upcoming Deadlines */}
@@ -1276,7 +1271,7 @@ export const ClassroomHubPage: React.FC = () => {
                     >
                       {myEnrolledCourses.length === 0
                         ? 'Enroll in a class with a course code to see your coursework.'
-                        : 'You have submitted all assigned coursework so far.'}
+                        : ''}
                     </p>
                   </div>
                 ) : (

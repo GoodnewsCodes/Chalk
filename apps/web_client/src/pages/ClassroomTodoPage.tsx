@@ -83,7 +83,7 @@ export const ClassroomTodoPage: React.FC = () => {
   return (
     <div className="p-4 sm:p-6 lg:p-10 max-w-5xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-4 border-b border-black/10 dark:border-white/10">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-[#059669]/10 text-[#059669] dark:text-[#69DB7C] flex items-center justify-center">
             <CheckSquareOffset size={22} />
@@ -122,8 +122,8 @@ export const ClassroomTodoPage: React.FC = () => {
           <button
             onClick={() => setTeacherTab('to_review')}
             className={`pb-3 px-4 border-b-2 cursor-pointer transition-all ${teacherTab === 'to_review'
-                ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
-                : 'border-transparent text-black/60 dark:text-white/60'
+              ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
+              : 'border-transparent text-black/60 dark:text-white/60'
               }`}
           >
             To review ({toReviewList.length})
@@ -131,8 +131,8 @@ export const ClassroomTodoPage: React.FC = () => {
           <button
             onClick={() => setTeacherTab('reviewed')}
             className={`pb-3 px-4 border-b-2 cursor-pointer transition-all ${teacherTab === 'reviewed'
-                ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
-                : 'border-transparent text-black/60 dark:text-white/60'
+              ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
+              : 'border-transparent text-black/60 dark:text-white/60'
               }`}
           >
             Reviewed ({reviewedList.length})
@@ -143,8 +143,8 @@ export const ClassroomTodoPage: React.FC = () => {
           <button
             onClick={() => setStudentTab('assigned')}
             className={`pb-3 px-4 border-b-2 cursor-pointer transition-all ${studentTab === 'assigned'
-                ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
-                : 'border-transparent text-black/60 dark:text-white/60'
+              ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
+              : 'border-transparent text-black/60 dark:text-white/60'
               }`}
           >
             Assigned ({assignedList.length})
@@ -152,8 +152,8 @@ export const ClassroomTodoPage: React.FC = () => {
           <button
             onClick={() => setStudentTab('missing')}
             className={`pb-3 px-4 border-b-2 cursor-pointer transition-all ${studentTab === 'missing'
-                ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
-                : 'border-transparent text-black/60 dark:text-white/60'
+              ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
+              : 'border-transparent text-black/60 dark:text-white/60'
               }`}
           >
             Missing ({missingList.length})
@@ -161,8 +161,8 @@ export const ClassroomTodoPage: React.FC = () => {
           <button
             onClick={() => setStudentTab('done')}
             className={`pb-3 px-4 border-b-2 cursor-pointer transition-all ${studentTab === 'done'
-                ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
-                : 'border-transparent text-black/60 dark:text-white/60'
+              ? 'border-[#059669] text-[#059669] dark:text-[#69DB7C] dark:border-[#69DB7C]'
+              : 'border-transparent text-black/60 dark:text-white/60'
               }`}
           >
             Done ({doneList.length})

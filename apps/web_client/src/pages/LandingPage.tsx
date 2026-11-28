@@ -160,9 +160,9 @@ export const LandingPage: React.FC = () => {
 
       {/* 1. Minimalist Google Workspace Style Top Navigation (64px height, single line) */}
       <header
-        className={`sticky top-0 z-40 h-16 border-b backdrop-blur-md ${isDark
-          ? 'bg-[#0F1713]/90 border-[#3C4043]/60'
-          : 'bg-white/90 border-[#DADCE0]'
+        className={`sticky top-0 z-40 h-16 backdrop-blur-md ${isDark
+          ? 'bg-[#0F1713]/90'
+          : 'bg-white/90'
           }`}
       >
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -413,6 +413,10 @@ export const LandingPage: React.FC = () => {
                       <span className="text-[11px] text-white/70 mr-1">
                         Try drawing on the board:
                       </span>
+
+                    </div>
+
+                    <div className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141E19]/90 border border-white/15 text-white text-xs backdrop-blur-md">
                       {['#69DB7C', '#FFE066', '#81C995', '#F28B82', '#F8F9FA'].map(
                         (hex) => (
                           <button
@@ -453,14 +457,14 @@ export const LandingPage: React.FC = () => {
 
                 {/* Friendly Bottom Bar */}
                 <div
-                  className={`px-5 py-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-xs ${isDark
+                  className={`px-5 py-1.5 border-t flex flex-wrap items-center justify-between gap-2 text-[10px] ${isDark
                     ? 'bg-[#0F1713] border-[#3C4043]/60 text-[#9AA0A6]'
                     : 'bg-[#F8F9FA] border-[#DADCE0] text-[#5F6368]'
                     }`}
                 >
                   <div className="flex items-center gap-4">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Microphone size={13} weight="regular" />
+                    <span className="inline-flex items-center gap-1">
+                      <Microphone size={11} weight="regular" />
                       <span>Clear voice + live handwriting</span>
                     </span>
                   </div>
@@ -883,18 +887,24 @@ export const LandingPage: React.FC = () => {
             <button
               type="button"
               onClick={() => openLiveClassTransition('csc401-algo')}
-              className="hover-lift md:col-span-7 group relative rounded-3xl p-8 overflow-hidden bg-[#14261D] text-white flex flex-col justify-between min-h-[260px] text-left cursor-pointer"
+              className={`hover-lift md:col-span-7 group relative rounded-3xl p-8 overflow-hidden bg-[#14261D] text-white flex flex-col justify-between min-h-[260px] text-left cursor-pointer ${isDark
+                ? 'bg-[#69DB7C]/12 border border-[#69DB7C]/30 text-[#E3E3E3]'
+                : 'bg-[#ECFDF5] border border-[#059669]/20 text-[#202124]'
+                }`}
             >
               <img
-                src="https://picsum.photos/seed/chalk-university-lecture/1200/800"
+                src="/Blackboard.jpg"
                 alt="University lecture hall background"
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity pointer-events-none"
+                className={`absolute inset-0 w-full h-full object-cover mix-blend-luminosity pointer-events-none ${isDark
+                  ? ''
+                  : 'opacity-80'
+                  }`}
               />
               <div className="relative z-10 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="w-10 h-10 rounded-2xl bg-[#69DB7C]/20 text-[#69DB7C] flex items-center justify-center">
-                    <ChalkboardTeacher size={22} weight="regular" />
+                  <div className="w-12 h-12 flex items-center">
+                    <ChalkboardTeacher size={28} weight="regular" />
                   </div>
                   <span className="px-3 py-1 rounded-full bg-[#69DB7C]/20 text-[#69DB7C] text-[11px] font-medium">
                     Instant Trial Available
@@ -1271,9 +1281,9 @@ export const LandingPage: React.FC = () => {
 
       {/* 8. Minimalist Google-Style Footer */}
       <footer
-        className={`mt-auto py-8 px-4 sm:px-6 lg:px-8 border-t ${isDark
-          ? 'bg-[#0F1713] border-[#3C4043]/60 text-[#9AA0A6]'
-          : 'bg-[#F8F9FA] border-[#DADCE0] text-[#5F6368]'
+        className={`mt-auto py-8 px-4 sm:px-6 lg:px-8 ${isDark
+          ? 'bg-[#0F1713] text-[#9AA0A6]'
+          : 'bg-[#F8F9FA] text-[#5F6368]'
           }`}
       >
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">

@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { LaserPointer, StrokeData, StrokeTool, VectorPoint } from '../types/chalk';
+import { getCanvasCursor } from '../lib/chalkCursor';
 
 interface VectorCanvasProps {
   strokes: StrokeData[];
@@ -402,6 +403,11 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
     setDraftPoints([]);
   };
 
+  const canvasCursor = useMemo(
+    () => getCanvasCursor(interactive, currentTool, currentColor),
+    [interactive, currentTool, currentColor]
+  );
+
   return (
     <div
       ref={containerRef}
@@ -413,8 +419,8 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`block w-full h-full touch-none ${interactive ? 'cursor-crosshair' : 'cursor-default'
-          }`}
+        style={{ cursor: canvasCursor }}
+        className="block w-full h-full touch-none"
       />
     </div>
   );
